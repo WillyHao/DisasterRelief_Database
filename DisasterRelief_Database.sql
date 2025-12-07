@@ -44,8 +44,8 @@ CREATE TABLE Volunteer (
 CREATE TABLE AidType (
     AidTypeID NUMERIC PRIMARY KEY,
     AidName VARCHAR(50) NOT NULL UNIQUE,
-    Category VARCHAR(50) NOT NULL UNIQUE,
-    Unit NUMERIC
+    Category VARCHAR(50) NOT NULL,
+    Unit VARCHAR(20)
 );
 
 CREATE TABLE VolunteerAssignment (
@@ -92,3 +92,11 @@ CREATE TABLE AidDistribution (
     FOREIGN KEY (AidTypeID) REFERENCES AidType(AidTypeID),
     FOREIGN KEY (ReliefCenterID) REFERENCES ReliefCenter(ReliefCenterID)
 );
+
+INSERT INTO AidType (AidTypeID, AidName, Category, Unit) VALUES (1, 'Water Bottle', 'Water', 'Bottles');
+INSERT INTO AidType (AidTypeID, AidName, Category, Unit) VALUES (2, 'Apple', 'Food', 'Pounds');
+INSERT INTO AidType (AidTypeID, AidName, Category, Unit) VALUES (3, 'Shirt', 'Essentials', 'Units');
+INSERT INTO AidType (AidTypeID, AidName, Category, Unit) VALUES (4, 'Sock', 'Essentials', 'Pairs');
+INSERT INTO AidType (AidTypeID, AidName, Category, Unit) VALUES (5, 'Ready-to-Eat Meal', 'Food', 'Packs');
+INSERT INTO AidType (AidTypeID, AidName, Category, Unit) VALUES (6, 'Shoes', 'Essentials', 'Pairs');
+INSERT INTO AidType (AidTypeID, AidName, Category, Unit) VALUES (7, 'Tents', 'Shelter', 'Units');
